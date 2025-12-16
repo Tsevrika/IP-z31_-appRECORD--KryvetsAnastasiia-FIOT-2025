@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна №6</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="header-main">
+    ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND
+    <div id="photo"><img src="me.jpg" alt="Фото студентки"></div>
+</div>
+
+<div class="sub-header">
+    Виконавець: студент групи ІП-з31 — <b>Кривець Анастасія</b>
+</div>
+
+<div class="top-buttons">
+    <a href="lab1.html">Лабораторна №1</a>
+    <a href="lab2.html">Лабораторна №2</a>
+    <a href="lab3.html">Лабораторна №3</a>
+    <a href="lab4.html">Лабораторна №4</a>
+    <a href="lab5.html">Лабораторна №5</a>
+    <a href="lab6.html">Лабораторна №6</a>
+    <a href="lab7.html">Лабораторна №7</a>
+</div>
+
+<div class="layout">
+
+<div class="menu">
+    <a onclick="openTab('tab1')" class="active">Тема<br>Мета</a>
+    <a onclick="openTab('tab2')">Завдання №1</a>
+    <a onclick="openTab('tab3')">Завдання №2</a>
+    <a onclick="openTab('tab4')">Висновки</a>
+</div>
+
+<div class="content">
+
+    <div id="tab1" class="tab active">
+        <h2>Тема та Мета</h2>
+
+        <p><b>Тема:</b> Прототипи. Класи. DOM. Події. Об’єкт події. Делегування подій.</p>
+
+        <p><b>Мета:</b></p>
+        <ul>
+            <li>Навчитися працювати з DOM-деревом.</li>
+            <li>Освоїти роботу з подіями, типами подій, об’єктом події.</li>
+            <li>Закріпити делегування подій на практиці.</li>
+            <li>Створювати динамічні елементи інтерфейсу.</li>
+        </ul>
+
+        <h3>Посилання:</h3>
+        <ul>
+            <p><a href="https://github.com/Tsevrika/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/tree/my/lab6/">
+            Репозиторій до лабораторних
+            </a></p>
+            <p><a href="https://tsevrika.github.io/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/lab6/lab6.1">
+            WEB-застосунок (live)
+            </a></p>
+            <p><a href="https://tsevrika.github.io/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/lab6/lab6.2">
+            Лабораторна робота (live)
+            </a></p>
+            <p><a href="https://github.com/Tsevrika/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2025">
+            Звітний документ репозиторій
+            </a></p>
+            <p><a href="https://tsevrika.github.io/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2025/">
+            Звітний документ (live)
+            </a></p>
+        </ul>
+    </div>
+
+    <div id="tab2" class="tab">
+        <h2>Завдання — "Shopping List App"</h2>
+
+        <p>
+            Це завдання реалізує роботу з DOM, модальне вікно.  
+            При кліку на товар у таблиці — відкривається вікно з детальною інформацією.
+        </p>
+
+        <img src="img/6.1.png" style="width:100%; height:auto;">
+    </div>
+
+    <div id="tab3" class="tab">
+        <h2>Завдання №1 (Парні варіанти: 2, 4, 6, 7, 8, 9, 10)</h2>
+
+        <h3>Варіант 2 — Обмін вмістом двох інпутів</h3>
+        <img src="img/6.2.2.1.png" style="width:100%; height:auto;">
+        <img src="img/6.2.2.2.png" style="width:100%; height:auto;">
+<pre><code>&lt;div class="task-content"&gt;
+  &lt;label&gt;
+    Перше значення:
+    &lt;input id="task2-input1" type="text" value="Hello" /&gt;
+  &lt;/label&gt;
+  &lt;label&gt;
+    Друге значення:
+    &lt;input id="task2-input2" type="text" value="World" /&gt;
+  &lt;/label&gt;
+  &lt;button id="task2-swap-btn" type="button"&gt;SWAP ME&lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+<pre><code> 
+(function () {
+      const input1 = document.getElementById("task2-input1");
+      const input2 = document.getElementById("task2-input2");
+      const swapBtn = document.getElementById("task2-swap-btn");
+
+      swapBtn.addEventListener("click", () => {
+        const temp = input1.value;
+        input1.value = input2.value;
+        input2.value = temp;
+      });
+    })();
+    </code></pre>
+        <hr>
+
+        <h3>Варіант 4 — Зменшити / Збільшити квадрат</h3>
+        <img src="img/6.2.4.1.png" style="width:100%; height:auto;">
+        <img src="img/6.2.4.2.png" style="width:100%; height:auto;">
+<pre><code>&lt;div class="task-content"&gt;
+  &lt;div id="task4-square"&gt;&lt;/div&gt;
+  &lt;div class="buttons-row"&gt;
+    &lt;button id="task4-decrease-btn" type="button"&gt;Зменшити&lt;/button&gt;
+    &lt;button id="task4-increase-btn" type="button"&gt;Збільшити&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+</code></pre>
+<pre><code> 
+(function () {
+      const square = document.getElementById("task4-square");
+      const decreaseBtn = document.getElementById("task4-decrease-btn");
+      const increaseBtn = document.getElementById("task4-increase-btn");
+
+      let size = 100;
+      square.style.width = size + "px";
+      square.style.height = size + "px";
+
+      decreaseBtn.addEventListener("click", () => {
+        size -= 15;
+        if (size < 15) size = 15;
+        square.style.width = size + "px";
+        square.style.height = size + "px";
+      });
+
+      increaseBtn.addEventListener("click", () => {
+        size += 15;
+        square.style.width = size + "px";
+        square.style.height = size + "px";
+      });
+    })();
+    </code></pre>
+        <hr>
+
+        <h3>Варіант 6 — Подвоєння чисел у списку</h3>
+        <img src="img/6.2.6.1.png" style="width:100%; height:auto;">
+        <img src="img/6.2.6.2.png" style="width:100%; height:auto;">
+<pre><code>&lt;div class="task-content"&gt;
+  &lt;ul id="task6-list"&gt;
+    &lt;li&gt;1&lt;/li&gt;
+    &lt;li&gt;2&lt;/li&gt;
+    &lt;li&gt;3&lt;/li&gt;
+    &lt;li&gt;4&lt;/li&gt;
+    &lt;li&gt;5&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button id="task6-double-btn" type="button"&gt;Подвоїти&lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+<pre><code> 
+(function () {
+      const listItems = document.querySelectorAll("#task6-list li");
+      const doubleBtn = document.getElementById("task6-double-btn");
+
+      doubleBtn.addEventListener("click", () => {
+        listItems.forEach((li) => {
+          const currentValue = Number(li.textContent);
+          if (!isNaN(currentValue)) {
+            li.textContent = currentValue * 2;
+          }
+        });
+      });
+    })();
+    </code></pre>
+        <hr>
+
+        <h3>Варіант 7 — Аналіз категорій</h3>
+        <img src="img/6.2.7.png" style="width:100%; height:auto;">
+<pre><code>&lt;div class="task-content"&gt;
+  &lt;ul id="categories"&gt;
+    &lt;li class="item"&gt;
+      &lt;h2&gt;Animals&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Cat&lt;/li&gt;
+        &lt;li&gt;Hamster&lt;/li&gt;
+        &lt;li&gt;Horse&lt;/li&gt;
+        &lt;li&gt;Parrot&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li class="item"&gt;
+      &lt;h2&gt;Products&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Bread&lt;/li&gt;
+        &lt;li&gt;Parsley&lt;/li&gt;
+        &lt;li&gt;Cheese&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li class="item"&gt;
+      &lt;h2&gt;Technologies&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;HTML&lt;/li&gt;
+        &lt;li&gt;CSS&lt;/li&gt;
+        &lt;li&gt;JavaScript&lt;/li&gt;
+        &lt;li&gt;React&lt;/li&gt;
+        &lt;li&gt;Node.js&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p&gt;
+    Результат роботи скрипта дивись у консолі браузера
+    (&lt;kbd&gt;F12&lt;/kbd&gt; → &lt;em&gt;Console&lt;/em&gt;).
+  &lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<pre><code> 
+(function () {
+      const categoriesList = document.getElementById("categories");
+      const items = categoriesList.querySelectorAll(".item");
+
+      console.log("Number of categories:", items.length);
+
+      items.forEach((item) => {
+        const title = item.querySelector("h2").textContent;
+        const elementsCount = item.querySelectorAll("ul li").length;
+
+        console.log(`Category: ${title}`);
+        console.log(`Elements: ${elementsCount}`);
+      });
+    })();
+    </code></pre>
+        <hr>
+
+        <h3>Варіант 8 — Форма логіна</h3>
+        <img src="img/6.2.8.1.png" style="width:100%; height:auto;">
+        <img src="img/6.2.8.2.png" style="width:100%; height:auto;">
+<pre><code>&lt;div class="task-content"&gt;
+  &lt;form class="login-form" id="task8-login-form"&gt;
+    &lt;label&gt;
+      Email
+      &lt;input type="email" name="email" /&gt;
+    &lt;/label&gt;
+    &lt;label&gt;
+      Password
+      &lt;input type="password" name="password" /&gt;
+    &lt;/label&gt;
+    &lt;button type="submit"&gt;Log in&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+</code></pre>
+<pre><code> 
+(function () {
+      const form = document.getElementById("task8-login-form");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const { email, password } = event.currentTarget.elements;
+        const emailValue = email.value.trim();
+        const passwordValue = password.value.trim();
+
+        if (!emailValue || !passwordValue) {
+          alert("All form fields must be filled in");
+          return;
+        }
+
+        const formData = {
+          email: emailValue,
+          password: passwordValue,
+        };
+
+        console.log("Login form data:", formData);
+        form.reset();
+      });
+    })();
+    </code></pre>
+        <hr>
+
+        <h3>Варіант 9 — Генерація випадкового кольору</h3>
+        <img src="img/6.2.9.1.png" style="width:100%; height:auto;">
+        <img src="img/6.2.9.2.png" style="width:100%; height:auto;">
+<pre><code>&lt;div class="task-content"&gt;
+  &lt;div class="widget" id="task9-widget"&gt;
+    &lt;p&gt;Background color: &lt;span class="color"&gt;-&lt;/span&gt;&lt;/p&gt;
+    &lt;button type="button" class="change-color"&gt;Change color&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<pre><code> 
+(function () {
+      const widget = document.getElementById("task9-widget");
+      const colorSpan = widget.querySelector(".color");
+      const changeColorBtn = widget.querySelector(".change-color");
+
+      changeColorBtn.addEventListener("click", () => {
+        const color = getRandomHexColor();
+        document.body.style.backgroundColor = color;
+        colorSpan.textContent = color;
+      });
+    })();
+</code></pre>        
+        <hr>
+
+        <h3>Варіант 10 — Генерація блоків</h3>
+        <img src="img/6.2.10.1.png" style="width:100%; height:auto;">
+        <img src="img/6.2.10.2.png" style="width:100%; height:auto;">
+<pre><code>&lt;div class="task-content"&gt;
+  &lt;div id="controls"&gt;
+    &lt;input
+      id="task10-input"
+      type="number"
+      min="1"
+      max="100"
+      step="1"
+      placeholder="Введіть число від 1 до 100"
+    /&gt;
+    &lt;button type="button" data-create id="task10-create-btn"&gt;
+      Create
+    &lt;/button&gt;
+    &lt;button type="button" data-destroy id="task10-destroy-btn"&gt;
+      Destroy
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div id="boxes"&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<pre><code> 
+(function () {
+      const input = document.getElementById("task10-input");
+      const createBtn = document.getElementById("task10-create-btn");
+      const destroyBtn = document.getElementById("task10-destroy-btn");
+      const boxes = document.getElementById("boxes");
+
+      function createBoxes(amount) {
+        boxes.innerHTML = "";
+        const fragment = document.createDocumentFragment();
+        let size = 30;
+
+        for (let i = 0; i < amount; i++) {
+          const box = document.createElement("div");
+          box.classList.add("box");
+          box.style.width = size + "px";
+          box.style.height = size + "px";
+          box.style.backgroundColor = getRandomHexColor();
+          fragment.appendChild(box);
+          size += 10;
+        }
+
+        boxes.appendChild(fragment);
+      }
+
+      function destroyBoxes() {
+        boxes.innerHTML = "";
+      }
+
+      createBtn.addEventListener("click", () => {
+        const value = Number(input.value);
+        if (value < 1 || value > 100 || isNaN(value)) {
+          alert("Введіть число від 1 до 100");
+          return;
+        }
+        createBoxes(value);
+        input.value = "";
+      });
+
+      destroyBtn.addEventListener("click", () => {
+        destroyBoxes();
+      });
+    })();
+</code></pre>
+    </div>
+</div>
+
+<script>
+function openTab(id){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.menu a').forEach(a=>a.classList.remove('active'));
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна 1</title>
+
+    <style>
+        body { font-family: Arial; margin: 0; padding: 0; }
+
+        h2, h3 { text-align: center; }
+
+        .top-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px;
+            gap: 10px;
+        }
+        .top-buttons a {
+            border: 1px solid black;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: black;
+            border-radius: 12px;
+            background: #f7f7f7;
+            font-size: 14px;
+        }
+        .top-buttons a:hover { background: #ffe; }
+        .content {
+            width: 80%;
+            margin: auto;
+            margin-top: 30px;
+            font-size: 18px;
+        }
+
+        #photo {
+            position: absolute;
+            right: 40px;
+            top: 10px;
+            width: 120px;
+            height: 120px;
+            border: 1px solid black;
+            overflow: hidden;
+            background: white;
+        }
+
+        #photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .menu {
+            width: 250px;
+            float: left;
+            margin-top: 20px;
+            margin-left: 20px;
+        }
+        .menu a {
+            display: block;
+            padding: 10px;
+            margin: 6px 0;
+            border: 1px solid black;
+            border-radius: 25px;
+            text-align: center;
+            text-decoration: none;
+            color: black;
+            cursor: pointer;
+        }
+        .menu a.active {
+            background: yellow;
+        }
+
+        .content {
+            margin-left: 300px;
+            margin-right: 240px;
+            border: 2px solid black;
+            padding: 20px;
+            min-height: 600px;
+        }
+
+        .tab { display: none; }
+        .tab.active { display: block; }
+
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h2>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND</h2>
+<h3>Виконавець: студент групи ІП-з31 — <b>Кривець Анастасія</b></h3>
+
+<div id="photo">
+    <img src="me.jpg" alt="Фото студента">
+</div>
+
+
+<div class="top-buttons">
+    <a href="lab1.html">Лабораторна №1</a>
+    <a href="lab2.html">Лабораторна №2</a>
+    <a href="lab3.html">Лабораторна №3</a>
+    <a href="lab4.html">Лабораторна №4</a>
+    <a href="lab5.html">Лабораторна №5</a>
+    <a href="lab6.html">Лабораторна №6</a>
+    <a href="lab7.html">Лабораторна №7</a>
+</div>
+
+<div class="menu">
+    <a onclick="openTab('tab1')" class="active">Тема. Мета. Місце</a>
+    <a onclick="openTab('tab2')">Опис предметного середовища. Бізнес-логіка</a>
+    <a onclick="openTab('tab3')">Структура документа</a>
+    <a onclick="openTab('tab4')">HTML-код таблиці</a>
+    <a onclick="openTab('tab5')">HTML-код зображення</a>
+    <a onclick="openTab('tab6')">HTML-код форми</a>
+    <a onclick="openTab('tab7')">HTML-код</a>
+    <a onclick="openTab('tab8')">Головна сторінка WEB-застосунку</a>
+    <a onclick="openTab('tab9')">Код головної сторінки</a>
+    <a onclick="openTab('tab10')">Висновки</a>
+</div>
+
+<div class="content">
+
+    <div id="tab1" class="tab active">
+        <h2>Тема. Мета. Місце розташування</h2>
+
+        <p><b>Тема:</b> Розробка веб-застосунку «Shopping List App» з використанням HTML, CSS та роботою з Git і GitHub.</p>
+
+        <p><b>Мета:</b> Навчитися створювати структуровану HTML-сторінку, працювати з таблицями, формами та зображеннями, 
+        створити простий інтерфейс веб-додатка і розмістити його на GitHub Pages. Освоїти створення репозиторію, 
+        коміти, пуші та публікацію проекту.</p>
+
+        <h3>Посилання:</h3>
+        <ul>
+            <p><a href="https://github.com/Tsevrika/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/tree/my/lab1">
+                WEB-застосунок репозиторій
+            </a></p>
+            <p><a href="https://tsevrika.github.io/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/lab1/">
+                WEB-застосунок (live)
+            </a></p>
+            <p><a href="https://github.com/Tsevrika/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2025">
+                Звітний документ репозиторій
+            </a></p>
+            <p><a href="https://tsevrika.github.io/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2025/">
+                Звітний документ (live)
+            </a></p>
+            <p><a href="https://github.com/Tsevrika/IP-z31_-INDEPENDENT--KryvetsAnastasiia-FIOT-2025">
+                Самостійна робота репозиторій
+            </a></p>
+            <p><a href="https://tsevrika.github.io/IP-z31_-INDEPENDENT--KryvetsAnastasiia-FIOT-2025/">
+                Самостійна робота (live)
+            </a></p>
+        </ul>
+    </div>
+
+    <div id="tab2" class="tab">
+            <h1>Опис предметної області</h1>
+
+    <p>
+        Веб-застосунок <strong>"Список покупок"</strong> призначений для зручного планування покупок 
+        користувачем. Система дозволяє додавати товари до списку, вказувати їх кількість, 
+        редагувати вже додані елементи, позначати їх як куплені та видаляти.
+        Метою застосунку є спрощення процесу складання списків покупок і їх подальшого використання.
+    </p>
+
+    <h2>Функціональні можливості застосунку</h2>
+    <ul>
+        <li>Додавання нового товару до списку.</li>
+        <li>Вказання кількості товару.</li>
+        <li>Редагування існуючих товарів.</li>
+        <li>Позначення товару як купленого.</li>
+        <li>Видалення товарів зі списку.</li>
+        <li>Перегляд усього списку покупок у вигляді таблиці.</li>
+    </ul>
+
+    <h2>Бізнес-логіка (скорочений опис)</h2>
+    <p>
+        Користувач відкриває веб-сторінку, додає товари через форму, переглядає їх у таблиці,
+        за необхідності змінює або видаляє. Дані оновлюються у реальному часі. 
+    </p>
+
+    <h3>Сценарії роботи користувача</h3>
+
+    <h4>Сценарій 1: Додавання товару</h4>
+    <ul>
+        <li>Користувач вводить назву товару.</li>
+        <li>Вказує кількість.</li>
+        <li>Натискає кнопку "Додати".</li>
+        <li>Товар з’являється у таблиці.</li>
+    </ul>
+
+    <h4>Сценарій 2: Позначення товару як купленого</h4>
+    <ul>
+        <li>Користувач натискає на поле "Статус".</li>
+        <li>Статус змінюється на "Куплено".</li>
+    </ul>
+
+    <h4>Сценарій 3: Видалення товару</h4>
+    <ul>
+        <li>Користувач натискає кнопку "Видалити" біля товару.</li>
+        <li>Товар зникає зі списку.</li>
+    </ul>
+
+    <h2>Функціональні вимоги</h2>
+    <ul>
+        <li>Застосунок має дозволяти додавання товарів.</li>
+        <li>Всі додані товари повинні відображатися у таблиці.</li>
+        <li>Користувач повинен мати можливість редагувати товари.</li>
+        <li>Має бути можливість помічати товар купленим.</li>
+        <li>Необхідно забезпечити можливість видалення товарів.</li>
+        <li>Інтерфейс має бути структурований та зрозумілий.</li>
+    </ul>
+
+    <h2>Нефункціональні вимоги</h2>
+    <ul>
+        <li>Зручний та інтуїтивний інтерфейс.</li>
+        <li>Адаптованість під різні розміри екранів.</li>
+        <li>Швидка реакція на дії користувача.</li>
+        <li>Коректне відображення таблиць та форм.</li>
+        <li>Єдиний стиль оформлення сторінки.</li>
+    </ul>
+    </div>
+
+    <div id="tab3" class="tab">
+        <h2>Структура документа</h2>
+
+        <p>Головна сторінка Shopping List App складається з таких блоків:</p>
+
+        <ul>
+            <li><b>Header</b> — логотип «Shopping List App» та меню навігації (Home, About);</li>
+            <li><b>Блок форми</b> — форма додавання товару (назва + кількість + кнопка);</li>
+            <li><b>Зображення</b></li>
+            <li><b>Таблиця покупок</b> — список товарів;</li>
+            <li><b>Footer</b> — копірайт;</li>
+            <li><b>About page</b> (description.html) — окрема сторінка з описом.</li>
+        </ul>
+
+        <p>У проекті використовуються такі HTML-теги:</p>
+        <ul>
+            <li>&lt;header&gt; &lt;nav&gt; &lt;div&gt;</li>
+            <li>&lt;form&gt; &lt;label&gt; &lt;input&gt; &lt;button&gt;</li>
+            <li>&lt;table&gt; &lt;tr&gt; &lt;th&gt; &lt;td&gt;</li>
+            <li>&lt;footer&gt;</li>
+            <li>&lt;img&gt;</li>
+        </ul>
+
+        <p>Сторінка має чітку логічну структуру та виконана в єдиному стилі (бежево-коричнева палітра).</p>
+
+    </div>
+
+    <div id="tab4" class="tab">
+        <h2>HTML-код таблиці</h2>
+
+        <p>Таблиця показує список покупок:</p>
+
+        <pre>
+        &lt;table&gt;
+            &lt;tr&gt;
+                &lt;th&gt;№&lt;/th&gt;
+                &lt;th&gt;Назва&lt;/th&gt;
+                &lt;th&gt;К-сть&lt;/th&gt;
+                &lt;th&gt;Статус&lt;/th&gt;
+            &lt;/tr&gt;
+
+            &lt;tr&gt;
+                &lt;td&gt;1&lt;/td&gt;
+                &lt;td&gt;Молоко&lt;/td&gt;
+                &lt;td&gt;1&lt;/td&gt;
+                &lt;td&gt;Не куплено&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/table&gt;
+        </pre>
+
+        <h3>Теорія:</h3>
+        <ul>
+            <li>&lt;table&gt; — створення таблиці;</li>
+            <li>&lt;tr&gt; — рядок;</li>
+            <li>&lt;th&gt; — заголовок колонки;</li>
+            <li>&lt;td&gt; — комірка таблиці;</li>
+            <li>border-collapse — об’єднання меж;</li>
+            <li>width — ширина таблиці;</li>
+        </ul>
+
+        <img src="img/1.1.png" style="width:100%; height:auto;">
+    </div>
+
+    <div id="tab5" class="tab">
+        <h2>HTML-код зображення</h2>
+
+        <pre>
+        &lt;img src="images.jpg" alt="Shopping Image" style="width:70%; height:auto;"&gt;
+        </pre>
+
+        <h3>Атрибути:</h3>
+        <ul>
+            <li><b>src</b> — шлях до файлу зображення;</li>
+            <li><b>alt</b> — альтернативний текст;</li>
+            <li><b>width/height</b> — розміри;</li>
+            <li><b>style</b> — вбудовані стилі;</li>
+        </ul>
+
+        <img src="img/1.2.png" style="width:100%; height:auto;">
+
+    </div>
+
+    <div id="tab6" class="tab">
+        <h2>HTML-код форми</h2>
+
+        <pre>
+        &lt;div class="form-section"&gt;
+            &lt;h3&gt;Додати товар&lt;/h3&gt;
+
+            &lt;div class="form-row"&gt;
+                &lt;label&gt;Назва товару&lt;/label&gt;
+                &lt;input type="text" placeholder="Наприклад: Молоко"&gt;
+            &lt;/div&gt;
+
+            &lt;div class="form-row"&gt;
+                &lt;label&gt;Кількість&lt;/label&gt;
+                &lt;input type="number" placeholder="Наприклад: 1"&gt;
+            &lt;/div&gt;
+
+            &lt;button&gt;Додати&lt;/button&gt;
+        &lt;/div&gt;
+        </pre>
+
+        <h3>Атрибути:</h3>
+        <ul>
+            <li>type="text" — текстове поле</li>
+            <li>type="number" — числове поле</li>
+            <li>placeholder — підказка</li>
+            <li>button — кнопка для дії</li>
+        </ul>
+
+        <img src="img/1.3.png" style="width:100%; height:auto;">
+
+    </div>
+
+    <div id="tab7" class="tab">
+        <h2>Фрагмент HTML-коду інтерфейсу</h2>
+
+        <p>Приклад блока з header:</p>
+
+        <pre>
+        &lt;header class="top-header"&gt;
+            &lt;div class="logo"&gt;Shopping List App&lt;/div&gt;
+            &lt;nav class="menu"&gt;
+                &lt;a href="index.html"&gt;Home&lt;/a&gt;
+                &lt;a href="description.html"&gt;About&lt;/a&gt;
+            &lt;/nav&gt;
+        &lt;/header&gt;
+        </pre>
+
+        <p>Це верхнє меню навігації сайту.</p>
+
+    </div>
+
+    <div id="tab8" class="tab">
+        <h2>Головна сторінка Shopping List App</h2>
+
+        <p>
+        Головна сторінка складається з форми для додавання товарів, зображення та таблиці зі списком покупок.
+        Сторінка оформлена в бежево-коричневій кольоровій схемі та містить повний інтерфейс для роботи зі списком покупок.
+        </p>
+
+        <img src="img/1.4.png" style="width:100%; height:auto;">
+        <p>Макет сторінки</p>
+        <img src="img/1.5.png" style="width:100%; height:auto;">
+
+    </div>
+
+    <div id="tab9" class="tab">
+        <h2>Код головної сторінки Shopping List App</h2>
+
+        <p>Основні елементи коду:</p>
+
+        <h3>Приклад HTML-коду:</h3>
+
+        <pre>
+            &lt;body&gt;
+
+            &lt;header class="top-header"&gt;
+                &lt;div class="logo"&gt;Shopping List App&lt;/div&gt;
+
+                &lt;nav class="menu"&gt;
+                    &lt;a href="index.html"&gt;Home&lt;/a&gt;
+                    &lt;a href="description.html"&gt;About&lt;/a&gt;
+                &lt;/nav&gt;
+            &lt;/header&gt;
+
+            &lt;div class="container"&gt;
+
+                &lt;div class="top-block"&gt;
+
+                    &lt;div class="form-section"&gt;
+                        &lt;h3&gt;Додати товар&lt;/h3&gt;
+
+                        &lt;div class="form-row"&gt;
+                            &lt;label&gt;Назва товару&lt;/label&gt;
+                            &lt;input type="text" placeholder="Наприклад: Молоко"&gt;
+                        &lt;/div&gt;
+
+                        &lt;div class="form-row"&gt;
+                            &lt;label&gt;Кількість&lt;/label&gt;
+                            &lt;input type="number" placeholder="Наприклад: 1"&gt;
+                        &lt;/div&gt;
+
+                        &lt;button&gt;Додати&lt;/button&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="image-section"&gt;
+                        &lt;img src="images.jpg" alt="Shopping Image" style="width:70%; height:auto;"&gt;
+                    &lt;/div&gt;
+
+                &lt;/div&gt;
+
+                &lt;div class="table-block"&gt;
+
+                    &lt;h2 class="list-title"&gt;Ваш список покупок&lt;/h2&gt;
+
+                    &lt;table&gt;
+                        &lt;tr&gt;
+                            &lt;th&gt;№&lt;/th&gt;
+                            &lt;th&gt;Назва&lt;/th&gt;
+                            &lt;th&gt;К-сть&lt;/th&gt;
+                            &lt;th&gt;Статус&lt;/th&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;1&lt;/td&gt;
+                            &lt;td&gt;Молоко&lt;/td&gt;
+                            &lt;td&gt;1&lt;/td&gt;
+                            &lt;td&gt;Не куплено&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;2&lt;/td&gt;
+                            &lt;td&gt;Хліб&lt;/td&gt;
+                            &lt;td&gt;1&lt;/td&gt;
+                            &lt;td&gt;Куплено&lt;/td&gt;
+                        &lt;/tr&gt;
+                    &lt;/table&gt;
+
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+            &lt;footer&gt;© 2025 Shopping List App&lt;/footer&gt;
+
+            &lt;/body&gt;
+        </pre>
+
+
+
+        <p>Повний код міститься у файлі <b>index.html</b> веб-застосунку.</p>
+
+    </div>
+
+    <div id="tab10" class="tab">
+        <h2>Висновки</h2>
+
+        <p>
+        У ході виконання лабораторної роботи був створений веб-застосунок Shopping List App,
+        який дозволяє працювати зі списками покупок.  
+        Було освоєно роботу з HTML, структурною розміткою, таблицями, формами та зображеннями.
+        </p>
+
+        <p>
+        Також була проведена робота з Git та GitHub: створено репозиторії, виконано коміти,
+        розміщено проєкт у відкритому доступі та підготовлено звітний HTML-документ.
+        </p>
+
+        <p>
+        Результатом роботи став логічно структурований, стильний та функціональний веб-застосунок.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+function openTab(tabId) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+
+    document.querySelectorAll('.menu a').forEach(a => a.classList.remove('active'));
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

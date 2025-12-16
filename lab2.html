@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Звіти з лабораторних робіт</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="header-main">
+        ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND
+
+        <div id="photo">
+            <img src="me.jpg" alt="Фото студентки">
+        </div>
+    </div>
+
+    <div class="sub-header">
+        Виконавець: студент групи ІП-з31 — <b>Кривець Анастасія</b>
+    </div>
+
+    <div class="top-buttons">
+        <a href="lab1.html">Лабораторна №1</a>
+        <a href="lab2.html">Лабораторна №2</a>
+        <a href="lab3.html">Лабораторна №3</a>
+        <a href="lab4.html">Лабораторна №4</a>
+        <a href="lab5.html">Лабораторна №5</a>
+        <a href="lab6.html">Лабораторна №6</a>
+        <a href="lab7.html">Лабораторна №7</a>
+    </div>
+
+    <div class="layout">
+
+        <div class="menu">
+            <a onclick="openTab('tab1')" class="active">Тема, мета ЛР №2</a>
+            <a onclick="openTab('tab2')">Способи підключення стилів</a>
+            <a onclick="openTab('tab3')">СЕЛЕКТОРИ</a>
+            <a onclick="openTab('tab4')">Селектори тегу</a>
+            <a onclick="openTab('tab5')">Селектори класу</a>
+            <a onclick="openTab('tab6')">Селектори ідентифікаторів</a>
+            <a onclick="openTab('tab7')">Інші селектори</a>
+            <a onclick="openTab('tab8')">CSS: Шрифти, Текст, Таблиці…</a>
+            <a onclick="openTab('tab9')">Висновки</a>
+        </div>
+
+        <div class="content">
+            <div id="tab1" class="tab active">
+                <h2>Тема, мета, місце розташування</h2>
+
+                <p><b>Тема:</b> Каскадні таблиці стилів. Селектори тегу, класу, ідентифікатора. Стильове оформлення текстових елементів.</p>
+
+                <p><b>Мета роботи:</b></p>
+                <ul>
+                    <li>вивчити селектори CSS;</li>
+                    <li>закріпити навички стильового оформлення елементів;</li>
+                    <li>навчитись оформлювати текст, таблиці, списки;</li>
+                    <li>застосувати різні типи селекторів у WEB-застосунку;</li>
+                    <li>створити звітний HTML-документ.</li>
+                </ul>
+
+                <h3>Посилання:</h3>
+                <ul>
+                    <p><a href="https://github.com/Tsevrika/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/tree/my/lab2">
+                    WEB-застосунок репозиторій
+                    </a></p>
+                    <p><a href="https://tsevrika.github.io/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/lab2/">
+                    WEB-застосунок (live)
+                    </a></p>
+                    <p><a href="https://github.com/Tsevrika/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2025">
+                    Звітний документ репозиторій
+                    </a></p>
+                    <p><a href="https://tsevrika.github.io/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2025/">
+                    Звітний документ (live)
+                    </a></p>
+                </ul>
+                <p><b>Макет</b></p>
+                <img src="img/2.1.png" style="width:100%; height:auto;">
+            </div>
+
+            <div id="tab2" class="tab">
+                <h2>Способи підключення стилів</h2>
+
+                <p>У HTML існує <b>3 способи підключення CSS</b>:</p>
+
+                <h3>1. Inline-стилі</h3>
+                <pre>&lt;p style="color:red;"&gt;Текст&lt;/p&gt;</pre>
+
+                <h3>2. Внутрішні стилі</h3>
+                <pre>
+                &lt;style&gt;
+                p { color: blue; }
+                &lt;/style&gt;
+                </pre>
+
+                <h3>3. Зовнішній файл стилів (використано у моєму проєкті)</h3>
+                <pre>&lt;link rel="stylesheet" href="styles.css"&gt;</pre>
+
+            </div>
+
+            <div id="tab3" class="tab">
+                <h2>СЕЛЕКТОРИ</h2>
+
+                <p>CSS-селектори використовуються для вибору HTML-елементів і застосування стилів.</p>
+
+                <p>У моєму проєкті використано такі типи селекторів:</p>
+
+                <ul>
+                    <li>селектори тегу;</li>
+                    <li>селектори класу;</li>
+                    <li>селектори ідентифікаторів;</li>
+                    <li>універсальний селектор;</li>
+                    <li>селектор атрибута;</li>
+                    <li>дочірні селектори;</li>
+                    <li>сусідні селектори;</li>
+                    <li>групові селектори.</li>
+                </ul>
+
+            </div>
+
+            <div id="tab4" class="tab">
+                <h2>Селектори тегу</h2>
+
+                <p>Селектор тегу застосовується до всіх елементів певного типу.</p>
+
+                <h3>Приклади з мого проєкту:</h3>
+
+                <pre>
+                body {
+                    font-family: Arial, sans-serif;
+                }
+                input {
+                    width: 60%;
+                    padding: 6px 10px;
+                }
+                table {
+                    border-collapse: collapse;
+                }
+                </pre>
+
+            </div>
+
+            <div id="tab5" class="tab">
+                <h2>Селектори класу</h2>
+
+                <p>Селектори класів використовуються для стилізації елементів з однаковим класом.</p>
+
+                <h3>Приклади з проєкту:</h3>
+
+                <pre>
+                .logo {
+                    font-size: 22px;
+                    font-weight: bold;
+                }
+                .menu a {
+                    margin-left: 20px;
+                    color: black;
+                }
+                .form-section {
+                    background-color: #b39a74;
+                    color: white;
+                }
+                </pre>
+
+            </div>
+
+            <div id="tab6" class="tab">
+                <h2>Селектори ідентифікаторів</h2>
+
+                <p>Селектор ID використовується для унікальних елементів.</p>
+
+                <h3>Приклад:</h3>
+
+                <pre>
+                #product-img {
+                    border-radius: 8px;
+                }
+                </pre>
+
+                <p>Селектор працює лише з елементом, що має атрибут <b>id="product-img"</b>.</p>
+
+            </div>
+
+            <div id="tab7" class="tab">
+                <h2>Інші селектори</h2>
+
+                <h3>Універсальний селектор:</h3>
+                <pre>* { box-sizing: border-box; }</pre>
+
+                <h3>Селектор атрибута:</h3>
+                <pre>a[href*="html"] { transition: 0.2s; }</pre>
+
+                <h3>Сусідній селектор:</h3>
+                <pre>label + input { border: 1px solid #ddd; }</pre>
+
+                <h3>Дочірній селектор:</h3>
+                <pre>.table-block > table { background-color: transparent; }</pre>
+
+                <h3>Груповий селектор:</h3>
+                <pre>.top-block, .table-block { display: block; }</pre>
+
+            </div>
+
+            <div id="tab8" class="tab">
+                <h2>CSS: Шрифти, Текст, Таблиці, Фон, Контур, Списки</h2>
+
+                <h3>Шрифти</h3>
+                <pre>body { font-family: Arial, sans-serif; }</pre>
+
+                <h3>Текст</h3>
+                <pre>.form-section h3 { font-size: 28px; font-weight: bold; }</pre>
+
+                <h3>Фон</h3>
+                <pre>.form-section { background-color: #b39a74; }</pre>
+
+                <h3>Колір тексту</h3>
+                <pre>td { color: white; }</pre>
+
+                <h3>Таблиці</h3>
+                <pre>
+                table {
+                    border-collapse: collapse;
+                }
+                th, td {
+                    border: 2px solid #e0d2b8;
+                }
+                </pre>
+
+                <h3>Списки</h3>
+                <p>Використовуються для структуризації інформації у звіті.</p>
+
+                <h3>Просунутий CSS:</h3>
+                <ul>
+                    <li>nth-child()</li>
+                    <li>flexbox</li>
+                    <li>transition</li>
+                    <li>border-radius</li>
+                </ul>
+
+            </div>
+
+            <div id="tab9" class="tab">
+                <h2>Висновки</h2>
+
+                <p>
+                У ході виконання лабораторної роботи №2 я вивчила основні типи CSS-селекторів 
+                і навчилася застосовувати їх у власному веб-застосунку.
+                </p>
+
+                <p>
+                Було реалізовано стилізацію тексту, таблиць, форм, зображень, блоків, кнопок 
+                та структурних елементів сторінки. 
+                </p>
+
+                <p>
+                Окрім цього, я оформила звітний документ відповідно до вимог: 
+                додала коди, описи, скріншоти та пояснення. 
+                </p>
+
+                <p>
+                У результаті робота дозволила отримати практичні навички оформлення інтерфейсу 
+                та поглибити знання про CSS.
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function openTab(id) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+
+            document.querySelectorAll('.side-menu a').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

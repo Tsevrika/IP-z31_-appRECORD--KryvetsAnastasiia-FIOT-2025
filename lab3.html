@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна №2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="header-main">
+        ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND
+
+        <div id="photo">
+            <img src="me.jpg" alt="Фото студентки">
+        </div>
+    </div>
+
+    <div class="sub-header">
+        Виконавець: студент групи ІП-з31 — <b>Кривець Анастасія</b>
+    </div>
+
+    <div class="top-buttons">
+        <a href="lab1.html">Лабораторна №1</a>
+        <a href="lab2.html">Лабораторна №2</a>
+        <a href="lab3.html">Лабораторна №3</a>
+        <a href="lab4.html">Лабораторна №4</a>
+        <a href="lab5.html">Лабораторна №5</a>
+        <a href="lab6.html">Лабораторна №6</a>
+        <a href="lab7.html">Лабораторна №7</a>
+    </div>
+<div class="layout">
+
+    <div class="menu">
+
+        <a onclick="openTab('tab1')" class="active">Тема, мета, місце<br>розташування сайту</a>
+
+        <a onclick="openTab('tab2')">ЗАВДАННЯ №1.<br>Зовнішній вигляд макету</a>
+
+        <a>ЗАВДАННЯ №2</a>
+        <a onclick="openTab('tab3')">Фіксована таблична верстка</a>
+        <a onclick="openTab('tab4')">Гумова таблична верстка</a>
+        <a onclick="openTab('tab5')">Фіксована блокова верстка</a>
+        <a onclick="openTab('tab6')">Гумова блокова верстка</a>
+
+        <a>ЗАВДАННЯ №3 FLEXBOX</a>
+        <a onclick="openTab('tab7')">Зовнішній вигляд сторінки</a>
+        <a onclick="openTab('tab8')">HTML-код</a>
+        <a onclick="openTab('tab9')">CSS-код сторінки</a>
+
+        <a onclick="openTab('tab10')">Висновки</a>
+
+    </div>
+
+    <div class="content">
+
+        <div id="tab1" class="tab active">
+            <h2>Тема, мета, місце розташування</h2>
+
+            <p><b>Тема:</b> Верстка HTML-документу. Блокова верстка. Верстка засобами CSS та Flexbox. 
+            Адаптивна верстка. Медіа-запити. Метатег viewport.</p>
+
+            <p><b>Мета роботи:</b></p>
+            <ul>
+                <li>отримати навички верстки засобами CSS;</li>
+                <li>вивчити типи макетів: фіксований, гумовий, еластичний, адаптивний;</li>
+                <li>навчитись працювати з Flexbox;</li>
+                <li>створити адаптивну верстку для desktop/tablet/mobile;</li>
+                <li>організувати файлову структуру веб-проєкту.</li>
+            </ul>
+
+            <h3>Посилання:</h3>
+                 <ul>
+                    <p><a href="https://github.com/Tsevrika/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/tree/my/lab3">
+                    Репозиторій до завдань
+                    </a></p>
+                    <p><a href="https://tsevrika.github.io/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/lab3/lab3.1/">
+                    WEB-застосунок (live)
+                    </a></p>
+                    <p><a href="https://tsevrika.github.io/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/lab3/lab3.2/float-fixed.html">
+                    Фіксована блокова верстка
+                    </a></p>
+                    <p><a href="https://tsevrika.github.io/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/lab3/lab3.2/float-fluid.html">
+                    Гумова блокова верстка
+                    </a></p>
+                    <p><a href="https://tsevrika.github.io/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/lab3/lab3.2/table-fixed.html">
+                    Фіксована таблична верстка
+                    </a></p>
+                    <p><a href="https://tsevrika.github.io/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/lab3/lab3.2/table-fluid.html">
+                    Гумова блокова верстка
+                    </a></p>
+                    <p><a href="https://tsevrika.github.io/IP-z31_appWEB-KryvetsAnnastasiia-FIOT-2025/lab3/lab3.3/">
+                    FLEXBOX
+                    </a></p>
+                    <p><a href="https://github.com/Tsevrika/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2025">
+                    Звітний документ репозиторій
+                    </a></p>
+                    <p><a href="https://tsevrika.github.io/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2025/">
+                    Звітний документ (live)
+                    </a></p>
+                </ul>
+        </div>
+        <div id="tab2" class="tab">
+            <h2>Зовнішній вигляд макету</h2>
+
+            <img src="img/2.3.png" style="width:100%; height:auto;">
+
+            <p>Я використовую адаптивний макет на основі CSS Flexbox. Основні блоки побудовані через flex-контейнери, а для різних розмірів екранів застосовані media queries. Макет гнучкий, адаптується під мобільні пристрої та містить бургер-меню.</p>
+
+            <pre>
+* {
+box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+}
+
+.top-header {
+    background-color: #d3d3d3;
+    padding: 15px 30px;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #ffffff;
+    position: relative;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    font-weight: bold;
+    color: black;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.menu a:hover {
+    color: #444;
+}
+
+.nav-toggle {
+    display: none;
+}
+
+.nav-toggle-label {
+    display: none;
+    width: 30px;
+    height: 22px;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-toggle-label span,
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+    display: block;
+    background-color: #000;
+    height: 3px;
+    width: 100%;
+    border-radius: 2px;
+    position: absolute;
+}
+
+.nav-toggle-label span::before {
+    content: "";
+    top: -8px;
+}
+
+.nav-toggle-label span::after {
+    content: "";
+    top: 8px;
+}
+
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+
+.top-block {
+    display: flex;
+    gap: 20px;
+}
+
+.form-section {
+    background-color: #b39a74;
+    flex: 1;
+    padding: 30px 40px;
+    color: white;
+}
+
+.form-section h3 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+label {
+    width: 30%;
+}
+
+input {
+    width: 60%;
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.form-section button {
+    background-color: #2ecc71;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.image-section {
+    background-color: #b39a74;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-image {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.table-block {
+    background-color: #b39a74;
+    padding: 20px 40px;
+    margin-top: 40px;
+}
+
+.list-title {
+    color: white;
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 3px solid #e0d2b8;
+}
+
+th, td {
+    padding: 14px;
+    border: 2px solid #e0d2b8;
+    color: white;
+}
+
+th {
+    background-color: #b39a74;
+}
+
+footer {
+    margin-top: 40px;
+    text-align: center;
+    padding: 15px;
+    background-color: #d3d3d3;
+    border-top: 3px solid #ffffff;
+}
+
+@media (max-width: 900px) {
+    .top-block {
+        flex-direction: column;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    /* BURGER ON */
+    .nav-toggle-label {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        background: #d3d3d3;
+        padding: 15px;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        border-top: 2px solid #fff;
+    }
+
+    .nav-toggle:checked ~ .menu {
+        display: flex;
+    }
+
+    .top-block {
+        flex-direction: column;
+    }
+
+    label {
+        width: 40%;
+    }
+
+    input {
+        width: 55%;
+    }
+}
+</pre>
+        </div>
+
+        <div id="tab3" class="tab">
+            <h2>Фіксована таблична верстка</h2>
+
+            <p>Фіксована таблична верстка створюється за допомогою HTML-таблиць із фіксованими розмірами в пікселях (width="600", width="150"). Макет має сталу ширину та не змінюється при зміні розміру вікна браузера.</p>
+
+            <p><b>HTML-код:</b></p>
+            <pre>
+            &lt;table border="1" width="600" height="500" cellspacing="0" cellpadding="0"&gt;
+                &lt;tr height="60"&gt;
+                    &lt;td colspan="2" bgcolor="#0077ff" align="center"&gt;
+                        1 — Header
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+
+                &lt;tr height="340"&gt;
+                    &lt;td width="150" bgcolor="#f7c400" align="center"&gt;
+                        2 — Sidebar
+                    &lt;/td&gt;
+
+                    &lt;td&gt;
+                        &lt;table width="100%" height="100%" cellspacing="0" cellpadding="0"&gt;
+                            &lt;tr height="60"&gt;
+                                &lt;td bgcolor="#f7c400" align="center"&gt;
+                                    5 — Top Block
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                                &lt;td bgcolor="#ffffff" align="center"&gt;
+                                    4 — Main Content
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/table&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+
+                &lt;tr height="60"&gt;
+                    &lt;td colspan="2" bgcolor="#0077ff" align="center"&gt;
+                        3 — Footer
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/table&gt;
+            </pre>
+            <img src="img/3.3.png" style="width:100%; height:auto;">
+        </div>
+        <div id="tab4" class="tab">
+            <h2>Гумова таблична верстка</h2>
+
+            <p>Гумова таблична верстка створена за допомогою HTML-таблиць із відносними розмірами (width="100%", 20%). Макет змінює свою ширину залежно від розміру вікна браузера.</p>
+
+            <p><b>HTML-код:</b></p>
+            <pre>
+            &lt;table border="1" width="100%" cellspacing="0" cellpadding="0"&gt;
+                &lt;tr&gt;
+                    &lt;td colspan="2" bgcolor="#0077ff" align="center" height="60"&gt;
+                        1 — Header
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+
+                &lt;tr&gt;
+                    &lt;td width="20%" bgcolor="#f7c400" align="center"&gt;
+                        2 — Sidebar
+                    &lt;/td&gt;
+
+                    &lt;td&gt;
+                        &lt;table width="100%" cellspacing="0" cellpadding="0"&gt;
+                            &lt;tr&gt;
+                                &lt;td bgcolor="#f7c400" align="center" height="50"&gt;
+                                    5 — Top Block
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                                &lt;td bgcolor="#ffffff" align="center" height="200"&gt;
+                                    4 — Main Content
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/table&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+
+                &lt;tr&gt;
+                    &lt;td colspan="2" bgcolor="#0077ff" align="center" height="60"&gt;
+                        3 — Footer
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/table&gt;
+           </pre>
+            <img src="img/3.4.png" style="width:100%; height:auto;">
+        </div>
+        <div id="tab5" class="tab">
+            <h2>Фіксована блокова верстка</h2>
+
+            <p>Фіксована блокова верстка побудована за допомогою &lt;div&gt; та властивостей float. 
+            Ширини блоків задані у пікселях.</p>
+
+            <pre>
+            &lt;style&gt;
+            .box { border: 1px solid #333; }
+            .head { background: #0077ff; height: 60px; text-align: center; }
+            .side { background: #f7c400; width: 150px; float: left; height: 340px; text-align: center; }
+            .topblock { background: #f7c400; height: 60px; text-align: center; }
+            .main { background: white; height: 280px; text-align: center; }
+            .footer { clear: both; background: #0077ff; height: 60px; text-align: center; }
+            &lt;/style&gt;
+
+            &lt;div class="box head"&gt;1 — Header&lt;/div&gt;
+            &lt;div class="box side"&gt;2 — Sidebar&lt;/div&gt;
+
+            &lt;div style="margin-left:150px;"&gt;
+                &lt;div class="box topblock"&gt;5 — Top Block&lt;/div&gt;
+                &lt;div class="box main"&gt;4 — Main Content&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="box footer"&gt;3 — Footer&lt;/div&gt;
+            </pre>
+            <img src="img/3.1.png" style="width:100%; height:auto;">
+        </div>
+        <div id="tab6" class="tab">
+            <h2>Гумова блокова верстка</h2>
+
+            <p>Гумова блокова верстка використовує блоки div з відсотковими значеннями ширини. Такий макет є адаптивним і підлаштовується під ширину вікна браузера.</p>
+            <pre>
+            &lt;style&gt;
+            .box2 { border: 1px solid #333; }
+            .head2 { background:#0077ff; height:60px; text-align:center; }
+            .side2 { background:#f7c400; width:20%; float:left; height:300px; text-align:center; }
+            .topblock2 { background:#f7c400; height:50px; text-align:center; }
+            .main2 { background:white; height:200px; text-align:center; }
+            .footer2 { clear:both; background:#0077ff; height:60px; text-align:center; }
+            &lt;/style&gt;
+
+            &lt;div class="box2 head2"&gt;1 — Header&lt;/div&gt;
+            &lt;div class="box2 side2"&gt;2 — Sidebar&lt;/div&gt;
+
+            &lt;div style="margin-left:20%;"&gt;
+                &lt;div class="box2 topblock2"&gt;5 — Top Block&lt;/div&gt;
+                &lt;div class="box2 main2"&gt;4 — Main Content&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="box2 footer2"&gt;3 — Footer&lt;/div&gt;
+            </pre>
+            <img src="img/3.2.png" style="width:100%; height:auto;">
+        </div>
+        <div id="tab7" class="tab">
+            <h2>Flexbox: зовнішній вигляд сторінки</h2>
+
+            <p>Верстку сторінки виконано за технологією Flexbox. Елементи розташовуються 
+            у flex-контейнерах, що дозволяє створити повністю адаптивний інтерфейс.</p>
+
+            <img src="img/2.2.png" style="width:100%; height:auto;">
+        </div>
+        <div id="tab8" class="tab">
+            <h2>HTML-код Flexbox-сторінки</h2>
+
+            <pre>
+            &lt;header class="header"&gt;
+                &lt;nav class="nav"&gt;
+                    &lt;ul class="menu"&gt;
+                        &lt;li&gt;Форми навчання&lt;/li&gt;
+                        &lt;li&gt;Заходи&lt;/li&gt;
+                        &lt;li&gt;Про Академію&lt;/li&gt;
+                        &lt;li&gt;Контакти&lt;/li&gt;
+                        &lt;li class="city"&gt;Київ&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/nav&gt;
+            &lt;/header&gt;
+
+            &lt;section class="hero"&gt;
+                &lt;div class="hero-left"&gt;
+                    &lt;h1 class="hero-title"&gt;
+                        КУРСИ ПРОГРАМУВАННЯ&lt;br&gt;
+                        &lt;span class="blue"&gt;З 100% ГАРАНТІЄЮ&lt;/span&gt; ПРАЦЕВЛАШТУВАННЯ
+                    &lt;/h1&gt;
+                    &lt;p class="hero-sub"&gt;
+                        З SCHOOL ти отримаєш високооплачувану роботу своєї мрії.&lt;br&gt;
+                        Ми готуємо висококласних IT-спеціалістів.
+                    &lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div class="hero-right"&gt;
+                    &lt;div class="hero-box"&gt;
+                        ШКОЛА&lt;br&gt;ПРОГРАМУВАННЯ
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/section&gt;
+
+            &lt;section class="partners"&gt;
+                &lt;h2 class="partners-title"&gt;
+                    ВІДГУКИ ВІД РОБОТОДАВЦІВ &lt;span class="orange"&gt;ПІДТВЕРДЖЕНА ЯКІСТЬ&lt;/span&gt;
+                &lt;/h2&gt;
+                &lt;p class="partners-description"&gt;
+                    Школа програмування — єдина, що має відгуки від роботодавців, які входять до списку
+                    найкращих компаній DOU.UA. А випускники курсу з інкубатора отримують гарантії
+                    працевлаштування впродовж 6 місяців після успішного закінчення навчання. Але зазвичай їх
+                    забирають до себе наші офіційні партнери ще до закінчення курсу.
+                &lt;/p&gt;
+
+                &lt;div class="partners-content"&gt;
+
+                    &lt;div class="employer-placeholder"&gt;
+                        &lt;img src="img/image.png"&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="logo-list"&gt;
+                        &lt;img src="img/image1.png"&gt;
+                        &lt;img src="img/image2.png"&gt;
+                        &lt;img src="img/image3.png"&gt;
+                        &lt;img src="img/image4.png"&gt;
+                        &lt;img src="img/image5.png"&gt;
+                        &lt;img src="img/image6.png"&gt;
+                        &lt;img src="img/image7.png"&gt;
+                        &lt;img src="img/image8.png"&gt;
+                    &lt;/div&gt;
+
+                &lt;/div&gt;
+            &lt;/section&gt;
+
+            &lt;section class="courses"&gt;
+                &lt;h2 class="course-title"&gt;
+                    ПОПУЛЯРНІ НАПРЯМКИ &lt;span class="orange"&gt;КУРСІВ ПРОГРАМУВАННЯ&lt;/span&gt;
+                &lt;/h2&gt;
+
+                &lt;div class="cards"&gt;
+
+                    &lt;div class="card"&gt;
+                        &lt;h3&gt;JAVASCRIPT&lt;/h3&gt;
+                        &lt;p&gt;Стартовий рівень: початківець&lt;br&gt;Тривалість: 5–11 місяців&lt;br&gt;Ціна: від 14500 грн&lt;/p&gt;
+                        &lt;span class="left"&gt;Залишилось 3 місця&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="card"&gt;
+                        &lt;h3&gt;JAVA&lt;/h3&gt;
+                        &lt;p&gt;Стартовий рівень: початківець&lt;br&gt;Тривалість: 6–11 місяців&lt;br&gt;Ціна: від 14500 грн&lt;/p&gt;
+                        &lt;span class="left"&gt;Залишилось 6 місць&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="card"&gt;
+                        &lt;h3&gt;PYTHON&lt;/h3&gt;
+                        &lt;p&gt;Стартовий рівень: початківець&lt;br&gt;Тривалість: 6–11 місяців&lt;br&gt;Ціна: від 14500 грн&lt;/p&gt;
+                        &lt;span class="left"&gt;Залишилось 4 місця&lt;/span&gt;
+                    &lt;/div&gt;
+
+                &lt;/div&gt;
+            &lt;/section&gt;
+
+            &lt;footer class="footer"&gt;
+                &lt;span&gt;© 2021&lt;/span&gt;
+                &lt;div class="socials"&gt;
+                    &lt;span&gt;FB&lt;/span&gt;
+                    &lt;span&gt;VK&lt;/span&gt;
+                    &lt;span&gt;YT&lt;/span&gt;
+                    &lt;span&gt;TG&lt;/span&gt;
+                    &lt;span&gt;IG&lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/footer&gt;
+
+            &lt;/body&gt;
+            </pre>
+
+        </div>
+        <div id="tab9" class="tab">
+            <h2>CSS-код Flexbox-сторінки</h2>
+
+            <pre>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            background: #000;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            padding: 18px 60px;
+            margin: 0;
+        }
+
+        .menu li {
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .city {
+            background: #333;
+            padding: 6px 18px;
+            border-radius: 4px;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            padding: 70px 60px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        .blue {
+            color: #2994ff;
+        }
+
+        .hero-box {
+            font-size: 58px;
+            font-weight: 800;
+            border: 3px solid #2994ff;
+            padding: 35px 45px;
+            line-height: 1.1;
+            text-align: right;
+        }
+
+        .partners {
+            background: #eaf0f7;
+            padding: 50px 60px;
+        }
+
+        .partners-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .orange {
+            color: #ff7e00;
+        }
+
+        .partners-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .employer-card {
+            background: white;
+            padding: 20px;
+            width: 280px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .employer-photo {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .employer-btn {
+            margin-top: 10px;
+            background: #ffe49b;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .logo-list {
+            width: 70%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            justify-content: center;
+        }
+
+        .logo-list img {
+            width: 140px;
+            opacity: 0.85;
+        }
+
+        .courses {
+            background: #0d0d0d;
+            color: white;
+            padding: 60px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 45px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            width: 30%;
+            padding: 30px;
+            border-radius: 14px;
+            position: relative;
+        }
+
+        .label {
+            position: absolute;
+            top: -18px;
+            left: 20px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .left {
+            color: #37a8ff;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        .footer {
+            background: black;
+            color: white;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .socials {
+            display: flex;
+            gap: 20px;
+        }
+        .partners-description {
+            max-width: 900px;
+            margin: 0 auto 35px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333;
+            text-align: center;
+        }
+
+        @media (max-width: 1023px) {
+
+            .menu {
+                padding: 18px 30px;
+                gap: 20px;
+            }
+
+            .hero {
+                padding: 50px 30px;
+                gap: 40px;
+            }
+
+            .hero-title {
+                font-size: 26px;
+            }
+
+            .hero-box {
+                font-size: 46px;
+                padding: 30px;
+            }
+
+            .partners {
+                padding: 40px 30px;
+            }
+
+            .partners-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+
+            .logo-list {
+                width: 100%;
+            }
+
+            .courses {
+                padding: 40px 30px;
+            }
+
+            .cards {
+                gap: 25px;
+            }
+
+            .card {
+                width: 32%;
+            }
+
+            .footer {
+                padding: 20px 30px;
+            }
+        }
+
+        @media (max-width: 767px) {
+
+            .menu {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 15px 20px;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 35px 20px;
+                text-align: center;
+            }
+
+            .hero-box {
+                text-align: center;
+                font-size: 36px;
+                padding: 25px;
+                margin-top: 25px;
+            }
+
+            .hero-title {
+                font-size: 22px;
+            }
+
+            .partners {
+                padding: 30px 20px;
+            }
+
+            .partners-description {
+                font-size: 14px;
+            }
+
+            .employer-card {
+                width: 100%;
+            }
+
+            .logo-list img {
+                width: 110px;
+            }
+
+            .courses {
+                padding: 35px 20px;
+            }
+
+            .cards {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .card {
+                width: 100%;
+            }
+
+            .footer {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .socials {
+                justify-content: center;
+            }
+        }
+
+            </pre>
+        </div>
+        <div id="tab10" class="tab">
+            <h2>Висновки</h2>
+
+            <p>У ході виконання лабораторної роботи №3 я ознайомилася з різними видами верстки: 
+            табличною, блоковою, фіксованою та гумовою. Окрім цього, виконано адаптивну верстку 
+            за допомогою Flexbox та медіа-запитів.</p>
+
+            <p>Я навчилася створювати desktop, tablet і mobile версії, працювати з властивостями flex, 
+            організовувати файлову структуру проєкту та будувати сучасні інтерфейси.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function openTab(id) {
+    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.menu a').forEach(a => a.classList.remove('active'));
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
